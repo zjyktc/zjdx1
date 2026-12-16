@@ -2,8 +2,8 @@ name: CaijiZhejiangip
 permissions:
   contents: write
 on:
-  schedule:
-    - cron: "05 16 * * *"
+  #schedule:
+    #- cron: "05 16 * * *"
   workflow_dispatch:
 jobs:
   run-script:
