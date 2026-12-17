@@ -3,7 +3,7 @@ permissions:
   contents: write
 on:
   #schedule:
-    #- cron: "05 16 * * *"
+    #- cron: "04 16 * * *"
   workflow_dispatch:
 jobs:
   run-script:
@@ -29,12 +29,27 @@ jobs:
       - name: 安装python依赖
         run: |
           pip install aiohttp
-          pip install -r requirements.txt
+
 
       # 提前创建脚本需要的目录
       - name: 创建输出目录
         run: |
           mkdir -p txt logs ip template
+
+      # ==========【新增】从Secret临时生成Python脚本 CaijiZhejiangip.py ==========
+      - name: 写出Python采集脚本
+        env:
+          PY_ZBRIPT_CONTENT: ${{ secrets.ZBRIPT_PY }}
+        run: |
+          printf "%s\n" "$PY_ZBRIPT_CONTENT" > CaijiZhejiangip.py
+
+      # ==========【新增】从Secret临时生成Shell脚本 CaijiZhejiangip.sh ==========
+      - name: 写出Shell执行脚本
+        env:
+          SH_ZBRIPT_CONTENT: ${{ secrets.ZBRIPT_SH }}
+        run: |
+          printf "%s\n" "$SH_ZBRIPT_CONTENT" > CaijiZhejiangip.sh
+          chmod +x CaijiZhejiangip.sh
 
       # ==========【修复：生成到ip文件夹，python脚本才能读到】==========
       - name: 临时生成浙江电信IP段配置文件(来自Secret，不存入仓库)
@@ -70,7 +85,7 @@ jobs:
       - name: 清理7天前旧日志
         run: |
           find logs -type f -name "scan_*.log" -mtime +7 -delete
-          echo "✅ 已删除logs目录下7天前的日志文件"
+          echo "✅ 已删除logs目录下7天前的scan_*.log"
 
       # 清理txt目录过期结果文件
       - name: 清理txt目录过期结果文件
