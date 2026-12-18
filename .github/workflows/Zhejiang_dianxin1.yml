@@ -1,4 +1,4 @@
-name: CaijiZhejiangip
+name: Zhejiang_dianxin1
 permissions:
   contents: write
 on:
@@ -36,20 +36,20 @@ jobs:
         run: |
           mkdir -p txt logs ip template
 
-      # ==========【新增】从Secret临时生成Python脚本 CaijiZhejiangip.py ==========
+      # ==========【新增】从Secret临时生成Python脚本 Zhejiang_dianxin1.py ==========
       - name: 写出Python采集脚本
         env:
           PY_ZBRIPT_CONTENT: ${{ secrets.ZBRIPT_PY }}
         run: |
-          printf "%s\n" "$PY_ZBRIPT_CONTENT" > CaijiZhejiangip.py
+          printf "%s\n" "$PY_ZBRIPT_CONTENT" > Zhejiang_dianxin1.py
 
-      # ==========【新增】从Secret临时生成Shell脚本 CaijiZhejiangip.sh ==========
+      # ==========【新增】从Secret临时生成Shell脚本 Zhejiang_dianxin1.sh ==========
       - name: 写出Shell执行脚本
         env:
           SH_ZBRIPT_CONTENT: ${{ secrets.ZBRIPT_SH }}
         run: |
-          printf "%s\n" "$SH_ZBRIPT_CONTENT" > CaijiZhejiangip.sh
-          chmod +x CaijiZhejiangip.sh
+          printf "%s\n" "$SH_ZBRIPT_CONTENT" > Zhejiang_dianxin1.sh
+          chmod +x Zhejiang_dianxin1.sh
 
       # ==========【修复：生成到ip文件夹，python脚本才能读到】==========
       - name: 临时生成浙江电信IP段配置文件(来自Secret，不存入仓库)
@@ -109,8 +109,8 @@ jobs:
           fi
           
           # =====【第二步：运行采集、测速脚本】=====
-          python ./CaijiZhejiangip.py
-          bash ./CaijiZhejiangip.sh 0
+          python ./Zhejiang_dianxin1.py
+          bash ./Zhejiang_dianxin1.sh 0
 
           # =========【拼接城市源到zubo.txt】=========
           echo "===按定义顺序拼接城市文件到zubo.txt==="
@@ -182,8 +182,8 @@ jobs:
 
           # =========【新增：把py和sh脚本复制进dist】=========
           mkdir -p dist/py
-          cp CaijiZhejiangip.py dist/py/
-          cp CaijiZhejiangip.sh dist/py/
+          cp Zhejiang_dianxin1.py dist/py/
+          cp Zhejiang_dianxin1.sh dist/py/
 
           # 生成py和sh脚本目录浏览页面（py/sh文件）
           echo '<!DOCTYPE html><html><head><meta charset="utf-8"><title>py脚本文件列表</title></head><body><h3>py脚本列表</h3><ul>' > dist/py/index.html
